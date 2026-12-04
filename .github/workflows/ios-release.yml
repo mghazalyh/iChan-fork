@@ -1,0 +1,82 @@
+name: iOS release IPA
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      FLUTTER_VERSION: '3.3.10'
+      COCOAPODS_DISABLE_STATS: 'true'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install legacy Flutter SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
+          xcodebuild -version
+          pod --version
+      - name: Prepare dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          flutter config --no-analytics
+          flutter precache --ios
+          flutter pub get
+      - name: Configure unsigned iOS build
+        shell: bash
+        env:
+          FIREBASE_CONFIG_BASE64: ${{ secrets.IOS_GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "$FIREBASE_CONFIG_BASE64" ]; then
+            printf '%s' "$FIREBASE_CONFIG_BASE64" | base64 -D > ios/Runner/GoogleService-Info.plist
+            plutil -lint ios/Runner/GoogleService-Info.plist
+          elif [ ! -f ios/Runner/GoogleService-Info.plist ]; then
+            echo "::warning::Firebase configuration is absent; Firebase-dependent functionality may not work."
+            python3 - <<'PY'
+          from pathlib import Path
+          p = Path('ios/Runner.xcodeproj/project.pbxproj')
+          p.write_text(''.join(line for line in p.read_text().splitlines(keepends=True) if 'GoogleService-Info.plist' not in line))
+          PY
+          fi
+          # Use a deployment target supported by the hosted Xcode SDK.
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 12.0;/IPHONEOS_DEPLOYMENT_TARGET = 13.0;/g' ios/Runner.xcodeproj/project.pbxproj
+      - name: Build release for physical iOS devices
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build ios --release --no-codesign --no-sound-null-safety
+      - name: Package and validate IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d build/ios/iphoneos/Runner.app
+          test -f build/ios/iphoneos/Runner.app/Runner
+          file build/ios/iphoneos/Runner.app/Runner
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
+          ditto build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/Runner.app"
+          (cd "$RUNNER_TEMP/ipa" && ditto -c -k --sequesterRsrc Payload "$GITHUB_WORKSPACE/dist/iChan-release-unsigned.ipa")
+          unzip -t dist/iChan-release-unsigned.ipa
+          unzip -Z1 dist/iChan-release-unsigned.ipa | grep -Fx 'Payload/Runner.app/Runner'
+          shasum -a 256 dist/iChan-release-unsigned.ipa > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+      - name: Upload release IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: iChan-release-unsigned
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
