@@ -35,23 +35,14 @@ jobs:
           flutter config --no-analytics
           flutter precache --ios
           flutter pub get
+          if grep -REn 'package:firebase_|my\.analytics|Crashlytics\.' lib --include='*.dart'; then
+            echo 'Unexpected Firebase dependency remains in app source.' >&2
+            exit 1
+          fi
       - name: Configure unsigned iOS build
         shell: bash
-        env:
-          FIREBASE_CONFIG_BASE64: ${{ secrets.IOS_GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
         run: |
           set -euo pipefail
-          if [ -n "$FIREBASE_CONFIG_BASE64" ]; then
-            printf '%s' "$FIREBASE_CONFIG_BASE64" | base64 -D > ios/Runner/GoogleService-Info.plist
-            plutil -lint ios/Runner/GoogleService-Info.plist
-          elif [ ! -f ios/Runner/GoogleService-Info.plist ]; then
-            echo "::warning::Firebase configuration is absent; Firebase-dependent functionality may not work."
-            python3 - <<'PY'
-          from pathlib import Path
-          p = Path('ios/Runner.xcodeproj/project.pbxproj')
-          p.write_text(''.join(line for line in p.read_text().splitlines(keepends=True) if 'GoogleService-Info.plist' not in line))
-          PY
-          fi
           # Use a deployment target supported by the hosted Xcode SDK.
           sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 12.0;/IPHONEOS_DEPLOYMENT_TARGET = 13.0;/g' ios/Runner.xcodeproj/project.pbxproj
       - name: Build release for physical iOS devices

@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:firebase_analytics/observer.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -81,10 +79,6 @@ Future<void> main() async {
     System.cleanCache();
   }
 
-  if (isProd && !my.prefs.getBool('paranoia_mode')) {
-    FlutterError.onError = Crashlytics.instance.recordFlutterError;
-  }
-
   runApp(
     MultiBlocProvider(
       providers: [
@@ -135,11 +129,6 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
-    if (isProd && !my.prefs.getBool('paranoia_mode')) {
-      my.analytics.setAnalyticsCollectionEnabled(isProd);
-      _logAppOpen();
-    }
-
     return ValueListenableBuilder(
       valueListenable:
           my.prefs.box.listenable(keys: ['theme', 'theme_primary_color', 'theme_background_color']),
@@ -162,7 +151,7 @@ class _AppState extends State<App> {
           child: CupertinoApp(
             navigatorKey: navigatorKey,
             showPerformanceOverlay: my.prefs.getBool("profiler"),
-            navigatorObservers: getObservers(),
+
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
@@ -215,10 +204,6 @@ class _AppState extends State<App> {
     );
   }
 
-  Future<void> _logAppOpen() async {
-    return await my.analytics.logAppOpen();
-  }
-
   void rebuildAllChildren(BuildContext context) {
     void rebuild(Element el) {
       el.markNeedsBuild();
@@ -228,12 +213,4 @@ class _AppState extends State<App> {
     (context as Element).visitChildren(rebuild);
   }
 
-  List<NavigatorObserver> getObservers() {
-    if (!isProd || !my.prefs.getBool('paranoia_mode')) {
-      return [];
-    } else {
-      final observer = FirebaseAnalyticsObserver(analytics: my.analytics);
-      return [observer];
-    }
-  }
 }

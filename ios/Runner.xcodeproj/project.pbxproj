@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		12526AC82514F57600BB9A17 /* first.caf in Resources */ = {isa = PBXBuildFile; fileRef = 12526AC62514F57600BB9A17 /* first.caf */; };
 		12526AC92514F57600BB9A17 /* rooster.caf in Resources */ = {isa = PBXBuildFile; fileRef = 12526AC72514F57600BB9A17 /* rooster.caf */; };
-		12526ACB2514F5CB00BB9A17 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 12526ACA2514F5CB00BB9A17 /* GoogleService-Info.plist */; };
 		12FD1DDF2514FB76008F2A1F /* (null) in Embed Frameworks */ = {isa = PBXBuildFile; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		12FD1E4C2514FE94008F2A1F /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FD1E4B2514FE94008F2A1F /* ShareViewController.swift */; };
 		12FD1E4F2514FE94008F2A1F /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 12FD1E4D2514FE94008F2A1F /* MainInterface.storyboard */; };
@@ -63,7 +62,6 @@
 		125269AA2514FED200D64D5D /* Share Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Share Extension.entitlements"; sourceTree = "<group>"; };
 		12526AC62514F57600BB9A17 /* first.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = first.caf; sourceTree = "<group>"; };
 		12526AC72514F57600BB9A17 /* rooster.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = rooster.caf; sourceTree = "<group>"; };
-		12526ACA2514F5CB00BB9A17 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		12FD1D4F2514F7C5008F2A1F /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		12FD1E492514FE94008F2A1F /* Share Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Share Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		12FD1E4B2514FE94008F2A1F /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
@@ -149,7 +147,6 @@
 		97C146E51CF9000F007C117D = {
 			isa = PBXGroup;
 			children = (
-				12526ACA2514F5CB00BB9A17 /* GoogleService-Info.plist */,
 				12526AC62514F57600BB9A17 /* first.caf */,
 				12526AC72514F57600BB9A17 /* rooster.caf */,
 				9740EEB11CF90186004384FC /* Flutter */,
@@ -287,7 +284,6 @@
 				12526AC82514F57600BB9A17 /* first.caf in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
-				12526ACB2514F5CB00BB9A17 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

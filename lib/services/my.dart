@@ -1,5 +1,4 @@
 // import 'package:audioplayers/audioplayers.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive/hive.dart';
@@ -53,9 +52,6 @@ Future setupSingletons() async {
 
   final repo = Repo(reposMap);
 
-  // exts
-  getIt.registerSingleton(FirebaseAnalytics());
-
   // apis
   getIt.registerSingleton(repo);
 
@@ -86,7 +82,6 @@ Future setupSingletons() async {
   getIt.registerSingleton<IconTheme>(DefaultIconTheme());
 }
 
-final analytics = getIt<FirebaseAnalytics>();
 final repo = getIt<Repo>();
 
 final contextTools = getIt<ContextTools>();

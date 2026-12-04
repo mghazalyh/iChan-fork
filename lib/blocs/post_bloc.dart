@@ -292,12 +292,6 @@ class PostBloc extends Bloc<PostEvent, PostState> {
       return {};
     }
 
-    if (!isDebug) {
-      my.analytics.logEvent(
-          name: 'reply',
-          parameters: {'threadId': payload['threadId'], 'boardName': payload['boardName']});
-    }
-
     Map<String, dynamic> response;
     try {
       response =
@@ -326,15 +320,6 @@ class PostBloc extends Bloc<PostEvent, PostState> {
     if (isCancel) {
       return {};
     }
-
-    my.analytics.logEvent(
-      name: 'create_thread',
-      parameters: {
-        'title': payload['title'],
-        'body': payload['body'],
-        'boardName': payload['boardName']
-      },
-    );
 
     // final cookies = await getCookies(payload);
     final response =
