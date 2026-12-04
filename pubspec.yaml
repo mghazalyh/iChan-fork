@@ -58,7 +58,6 @@ dependencies:
   image_gallery_saver: ^1.5.0
   youtube_player_flutter: ^7.0.0+7
   # render_metrics: ^1.0.1
-  ota_update: ^2.4.1
   flutter_hooks: ^0.13.1
   flutter_image_compress: ^0.7.0
   exif: ^1.0.3

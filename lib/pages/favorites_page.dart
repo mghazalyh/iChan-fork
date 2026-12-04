@@ -51,7 +51,6 @@ class FavoritesPageState extends State<FavoritesPage> with WidgetsBindingObserve
 
   @override
   Widget build(BuildContext context) {
-    my.analytics.setCurrentScreen(screenName: 'favorites');
 
     final Widget refreshButton =
         BlocBuilder<FavoriteBloc, FavoriteState>(builder: (context, state) {

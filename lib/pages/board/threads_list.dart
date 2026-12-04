@@ -65,7 +65,6 @@ class ThreadsListState extends State<ThreadsList> {
     if (widget.query.isNotEmpty) {
       searchController.text = "tag:${widget.query}";
     }
-    my.analytics.setCurrentScreen(screenName: 'boards');
     widget.scrollNotifier.addListener(() {
       scrollController.jumpTo(0.0);
     });

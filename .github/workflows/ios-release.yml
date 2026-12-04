@@ -27,6 +27,16 @@ jobs:
           "$RUNNER_TEMP/flutter/bin/flutter" --version
           xcodebuild -version
           pod --version
+      - name: Verify no remote telemetry
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -REin --include='*.dart' 'package:firebase|my\.analytics|Crashlytics\.|FirebaseAnalytics|logEvent\(|setCurrentScreen\(|package:sentry|package:mixpanel' lib; then
+            echo 'Remote telemetry call found.' >&2
+            exit 1
+          fi
+          test ! -f android/app/google-services.json
+          test ! -f ios/Runner/GoogleService-Info.plist
       - name: Prepare dependencies
         shell: bash
         run: |
@@ -35,8 +45,8 @@ jobs:
           flutter config --no-analytics
           flutter precache --ios
           flutter pub get
-          if grep -REn 'package:firebase_|my\.analytics|Crashlytics\.' lib --include='*.dart'; then
-            echo 'Unexpected Firebase dependency remains in app source.' >&2
+          if grep -Ei '^  (firebase[^:]*|sentry[^:]*|mixpanel[^:]*|ota_update):' pubspec.lock; then
+            echo 'Unexpected telemetry or remote update dependency in resolved packages.' >&2
             exit 1
           fi
       - name: Configure unsigned iOS build
@@ -50,6 +60,10 @@ jobs:
         run: |
           set -euo pipefail
           flutter build ios --release --no-codesign --no-sound-null-safety
+          if grep -Ei '^[[:space:]]*- (Firebase|firebase_|Crashlytics|Fabric|GoogleAppMeasurement|Sentry|Mixpanel)' ios/Podfile.lock; then
+            echo 'Unexpected telemetry pod in resolved iOS dependencies.' >&2
+            exit 1
+          fi
       - name: Package and validate IPA
         shell: bash
         run: |

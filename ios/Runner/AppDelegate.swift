@@ -10,9 +10,6 @@ import Flutter
     var flutter_native_splash = 1
     UIApplication.shared.isStatusBarHidden = false
 
-    if #available(iOS 10.0, *) {
-      UNUserNotificationCenter.current().delegate = self
-    }
     
     let controller : FlutterViewController = window?.rootViewController as! FlutterViewController
     let homeButtonChannel = FlutterMethodChannel(name: "zchandev/homebutton",

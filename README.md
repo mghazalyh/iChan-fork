@@ -2,7 +2,7 @@
 
 Open source cross-platform client for popular imageboards: 4chan.org and 2ch.hk
 
-[https://ichan.zchan.app](https://ichan.zchan.app/?utm_source=github&utm_medium=link&utm_campaign=4chan)
+[https://ichan.zchan.app](https://ichan.zchan.app/)
 
 Features:
 
@@ -37,6 +37,10 @@ Features:
 
 - Modern x64 devices: https://zchan.app/download/google/iChan.apk
 - Legacy x32 devices: https://zchan.app/download/google/iChan-x32.apk
+
+## Fork privacy changes
+
+This fork removes the upstream Firebase analytics, crash reporting, screen tracking, posting telemetry and unused remote-update dependency. Preferences, favorites and post history remain in local Hive storage. Imageboard requests, user-initiated external links and CAPTCHA services remain functional. Original author attribution and license are retained.
 
 ## How to compile
 

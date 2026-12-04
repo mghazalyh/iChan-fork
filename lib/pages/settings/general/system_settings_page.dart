@@ -53,18 +53,6 @@ class SystemSettingsPage extends StatelessWidget {
           my.prefs.put('slow_animation', val);
         },
       ),
-      MenuSwitch(
-        label: 'Paranoia mode',
-        field: 'paranoia_mode',
-        defaultValue: false,
-        onChanged: (val) {
-          if (val) {
-            final str = 'paranoia_mode'.tr();
-            Interactive(context).message(title: "WARNING!", content: str);
-          }
-          my.prefs.put("paranoia_mode", val);
-        },
-      ),
       menuDivider,
       Container(
         padding: const EdgeInsets.only(left: 20.0, right: 20.0),
