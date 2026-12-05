@@ -1,4 +1,4 @@
-package com.zchandev.iChan
+package com.example.zchanfork
 
 import io.flutter.embedding.android.FlutterActivity
 
