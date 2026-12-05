@@ -59,6 +59,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Resolve pods and generate Flutter build settings before checking target isolation.
+          flutter build ios --config-only --release --no-codesign --no-sound-null-safety
+          (cd ios && pod install)
+          cd ios
+          xcodebuild -project Runner.xcodeproj -target 'Share Extension' -configuration Release -sdk iphoneos -showBuildSettings > "$RUNNER_TEMP/share-settings.txt"
+          if grep -E '^[[:space:]]*OTHER_LDFLAGS = .*flutter_|^[[:space:]]*OTHER_LDFLAGS = .*MobileVLCKit' "$RUNNER_TEMP/share-settings.txt"; then
+            echo 'Share extension incorrectly inherits Flutter plugin linker flags.' >&2
+            exit 1
+          fi
+          xcodebuild -project Runner.xcodeproj -target Runner -configuration Release -sdk iphoneos -showBuildSettings > "$RUNNER_TEMP/runner-settings.txt"
+          grep -E '^[[:space:]]*FRAMEWORK_SEARCH_PATHS = .*ios-release/Flutter.xcframework/ios-arm64' "$RUNNER_TEMP/runner-settings.txt"
+          cd ..
           flutter build ios --release --no-codesign --no-sound-null-safety --verbose
           if grep -Ei '^[[:space:]]*- (Firebase|firebase_|Crashlytics|Fabric|GoogleAppMeasurement|Sentry|Mixpanel)' ios/Podfile.lock; then
             echo 'Unexpected telemetry pod in resolved iOS dependencies.' >&2
@@ -72,7 +84,11 @@ jobs:
           test -f build/ios/iphoneos/Runner.app/Runner
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' build/ios/iphoneos/Runner.app/Info.plist)" = 'com.example.zchanfork'
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' 'build/ios/iphoneos/Runner.app/PlugIns/Share Extension.appex/Info.plist')" = 'com.example.zchanfork.Share'
+          lipo -verify_arch arm64 build/ios/iphoneos/Runner.app/Runner
+          test -f build/ios/iphoneos/Runner.app/Frameworks/Flutter.framework/Flutter
+          test -f build/ios/iphoneos/Runner.app/Frameworks/App.framework/App
           file build/ios/iphoneos/Runner.app/Runner
+          otool -L build/ios/iphoneos/Runner.app/Runner
           mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
           ditto build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/Runner.app"
           (cd "$RUNNER_TEMP/ipa" && ditto -c -k --sequesterRsrc Payload "$GITHUB_WORKSPACE/dist/iChan-release-unsigned.ipa")
