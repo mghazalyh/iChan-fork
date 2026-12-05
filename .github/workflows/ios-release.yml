@@ -85,7 +85,7 @@ jobs:
           test -f build/ios/iphoneos/Runner.app/Runner
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' build/ios/iphoneos/Runner.app/Info.plist)" = 'com.example.zchanfork'
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' 'build/ios/iphoneos/Runner.app/PlugIns/Share Extension.appex/Info.plist')" = 'com.example.zchanfork.Share'
-          lipo -verify_arch arm64 build/ios/iphoneos/Runner.app/Runner
+          lipo build/ios/iphoneos/Runner.app/Runner -verify_arch arm64
           test -f build/ios/iphoneos/Runner.app/Frameworks/Flutter.framework/Flutter
           test -f build/ios/iphoneos/Runner.app/Frameworks/App.framework/App
           file build/ios/iphoneos/Runner.app/Runner
