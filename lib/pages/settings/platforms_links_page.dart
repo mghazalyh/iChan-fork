@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart' hide MenuItem;
+import 'package:flutter/cupertino.dart' hide MenuItem;
 import 'package:ichan/pages/settings/platforms/platforms.dart';
 import 'package:ichan/services/exports.dart';
 import 'package:ichan/widgets/menu/menu.dart';

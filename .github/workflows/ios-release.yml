@@ -45,6 +45,7 @@ jobs:
           flutter config --no-analytics
           flutter precache --ios
           flutter pub get
+          python3 scripts/patch_legacy_flutter_packages.py
           if grep -Ei '^  (firebase[^:]*|sentry[^:]*|mixpanel[^:]*|ota_update):' pubspec.lock; then
             echo 'Unexpected telemetry or remote update dependency in resolved packages.' >&2
             exit 1
@@ -60,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           # Resolve pods and generate Flutter build settings before checking target isolation.
-          flutter build ios --config-only --release --no-codesign --no-sound-null-safety
+          flutter build ios --no-pub --config-only --release --no-codesign --no-sound-null-safety
           (cd ios && pod install)
           cd ios
           xcodebuild -project Runner.xcodeproj -target 'Share Extension' -configuration Release -sdk iphoneos -showBuildSettings > "$RUNNER_TEMP/share-settings.txt"
@@ -71,7 +72,7 @@ jobs:
           xcodebuild -project Runner.xcodeproj -target Runner -configuration Release -sdk iphoneos -showBuildSettings > "$RUNNER_TEMP/runner-settings.txt"
           grep -E '^[[:space:]]*FRAMEWORK_SEARCH_PATHS = .*ios-release/Flutter.xcframework/ios-arm64' "$RUNNER_TEMP/runner-settings.txt"
           cd ..
-          flutter build ios --release --no-codesign --no-sound-null-safety --verbose
+          flutter build ios --no-pub --release --no-codesign --no-sound-null-safety --verbose
           if grep -Ei '^[[:space:]]*- (Firebase|firebase_|Crashlytics|Fabric|GoogleAppMeasurement|Sentry|Mixpanel)' ios/Podfile.lock; then
             echo 'Unexpected telemetry pod in resolved iOS dependencies.' >&2
             exit 1

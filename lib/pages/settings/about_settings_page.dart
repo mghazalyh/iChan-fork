@@ -132,14 +132,14 @@ class _AboutSettingsPageState extends State<AboutSettingsPage> {
             title: Text(header),
             content: Text(message),
             actions: <Widget>[
-              FlatButton(
+              TextButton(
                   onPressed: () {
                     Haptic.lightImpact();
                     Clipboard.setData(ClipboardData(text: message));
                     Navigator.pop(context);
                   },
                   child: Text('Copy', style: TextStyle(color: my.theme.primaryColor))),
-              FlatButton(
+              TextButton(
                   onPressed: () {
                     Navigator.pop(context);
                   },

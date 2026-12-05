@@ -4,7 +4,7 @@ import 'package:ichan/services/consts.dart';
 import 'package:ichan/services/exports.dart';
 import 'package:ichan/widgets/menu/menu.dart';
 import 'package:ichan/services/my.dart' as my;
-import 'package:directory_picker/directory_picker.dart';
+import 'package:ichan/widgets/local_directory_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 

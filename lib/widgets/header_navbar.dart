@@ -41,7 +41,7 @@ class HeaderNavbar extends StatelessWidget {
       onStatusBarTap: onStatusBarTap,
       navigationBar: CupertinoNavigationBar(
         brightness: my.theme.menuBrightness,
-        actionsForegroundColor: my.theme.navbarFontColor,
+
         border: Border(bottom: BorderSide(color: my.theme.navBorderColor)),
         backgroundColor: navBackgroundColor,
         transitionBetweenRoutes: false,

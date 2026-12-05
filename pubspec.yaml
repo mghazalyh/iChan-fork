@@ -12,7 +12,7 @@ dependencies:
   bloc: ^6.0.0
   flutter_bloc: ^6.0.0
   flutter_cache_manager: ^1.4.1
-  intl: 0.16.1
+  intl: 0.17.0
   provider: ^4.1.1
   hive: ^1.4.1+1
   hive_flutter: ^0.3.0
@@ -64,7 +64,6 @@ dependencies:
   receive_sharing_intent: ^1.4.1
   flutter_statusbar_manager: ^2.0.0
   easy_localization: 2.3.3
-  directory_picker: ^1.0.0
   flutter:
     sdk: flutter
 dev_dependencies:
@@ -82,8 +81,9 @@ dev_dependencies:
 dependency_overrides:
   permission_handler: ^5.0.1+1
   flutter_svg: ^0.18.0
-  intl: ^0.16.1
+  intl: 0.17.0
   path: 1.7.0
+  platform: 3.1.0
 flutter:
   uses-material-design: true
   assets:

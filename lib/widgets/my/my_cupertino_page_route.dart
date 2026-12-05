@@ -346,7 +346,7 @@ class MyCupertinoPageRoute<T> extends PageRoute<T> with MyCupertinoRouteTransiti
   })  : assert(builder != null),
         assert(maintainState != null),
         assert(fullscreenDialog != null),
-        assert(opaque),
+
         super(settings: settings, fullscreenDialog: fullscreenDialog);
 
   @override
@@ -371,7 +371,7 @@ class _MyPageBasedMyCupertinoPageRoute<T> extends PageRoute<T>
   _MyPageBasedMyCupertinoPageRoute({
     @required MyCupertinoPage<T> page,
   })  : assert(page != null),
-        assert(opaque),
+
         super(settings: page);
 
   MyCupertinoPage<T> get _page => settings as MyCupertinoPage<T>;
