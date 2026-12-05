@@ -92,9 +92,11 @@ jobs:
           otool -L build/ios/iphoneos/Runner.app/Runner
           mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
           ditto build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/Runner.app"
-          (cd "$RUNNER_TEMP/ipa" && ditto -c -k --sequesterRsrc Payload "$GITHUB_WORKSPACE/dist/iChan-release-unsigned.ipa")
+          rm -f dist/iChan-release-unsigned.ipa
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/dist/iChan-release-unsigned.ipa" Payload)
           unzip -t dist/iChan-release-unsigned.ipa
-          unzip -Z1 dist/iChan-release-unsigned.ipa | grep -Fx 'Payload/Runner.app/Runner'
+          unzip -Z1 dist/iChan-release-unsigned.ipa > "$RUNNER_TEMP/ipa-entries.txt"
+          grep -Fx 'Payload/Runner.app/Runner' "$RUNNER_TEMP/ipa-entries.txt"
           shasum -a 256 dist/iChan-release-unsigned.ipa > dist/SHA256SUMS.txt
           cat dist/SHA256SUMS.txt
       - name: Upload release IPA
